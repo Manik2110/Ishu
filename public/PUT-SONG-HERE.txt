@@ -1,0 +1,10 @@
+Place your background song in this folder named EXACTLY:
+
+  song.mp3
+
+Once it's here (public/song.mp3), it will play smoothly on a loop
+across all three pages with gentle fade-in and a mute/unmute toggle
+at the top-right corner.
+
+If song.mp3 isn't added yet, the website automatically plays a soft
+built-in ambient melody instead (no errors!).

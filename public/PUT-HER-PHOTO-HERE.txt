@@ -1,0 +1,10 @@
+Place Isha's photo in this folder named EXACTLY:
+
+  her-photo.jpg
+
+Once it's here (public/her-photo.jpg), Page 3 will automatically
+reconstruct her photograph pixel by pixel — starting with her eyes!
+
+Tip: If her eyes are slightly higher/lower in your photo, you can
+adjust the normalized eye coordinates in config/birthday.js under
+portrait.eyes.

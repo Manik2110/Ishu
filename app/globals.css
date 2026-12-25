@@ -1,0 +1,146 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --bg-midnight: #070713;
+  --bg-navy: #0c0f24;
+  --accent-lavender: #c4b5fd;
+  --accent-purple: #9f7aea;
+  --accent-blush: #f4b6c2;
+  --accent-gold: #f5dfb6;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-midnight);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: radial-gradient(ellipse at top, #13112e 0%, #090a1a 48%, #05050d 100%);
+  color: #f4f1fa;
+  overflow-x: hidden;
+  min-height: 100vh;
+  min-height: 100dvh;
+  font-feature-settings: "kern" 1, "liga" 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom subtle selection */
+::selection {
+  background: rgba(196, 181, 253, 0.3);
+  color: #fff;
+}
+
+/* Subtle custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #070713;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(196, 181, 253, 0.25);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(196, 181, 253, 0.45);
+}
+
+/* Soft glassmorphism utility */
+.glass-panel {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.06) 0%,
+    rgba(196, 181, 253, 0.03) 50%,
+    rgba(244, 182, 194, 0.04) 100%
+  );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* Letter card subtle paper texture + warm glow */
+.letter-paper {
+  background:
+    radial-gradient(circle at 20% 10%, rgba(245, 223, 182, 0.09), transparent 45%),
+    radial-gradient(circle at 85% 90%, rgba(196, 181, 253, 0.1), transparent 50%),
+    linear-gradient(160deg, rgba(24, 21, 46, 0.94) 0%, rgba(15, 14, 32, 0.97) 100%);
+  border: 1px solid rgba(245, 223, 182, 0.2);
+  box-shadow:
+    0 25px 70px rgba(0, 0, 0, 0.6),
+    0 0 60px rgba(159, 122, 234, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+/* Shimmer text accent */
+.text-shimmer {
+  background: linear-gradient(
+    90deg,
+    #f5dfb6 0%,
+    #f4b6c2 30%,
+    #c4b5fd 60%,
+    #f5dfb6 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 5s linear infinite;
+}
+
+/* Glowing border button */
+.btn-glow {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.35s ease;
+}
+
+.btn-glow::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(120deg, rgba(245, 223, 182, 0.7), rgba(244, 182, 194, 0.7), rgba(196, 181, 253, 0.8));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.btn-glow:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 12px 35px rgba(159, 122, 234, 0.35),
+    0 0 25px rgba(244, 182, 194, 0.2);
+}
+
+.btn-glow:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Ambient starfield twinkle */
+@keyframes twinkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.9); }
+  50% { opacity: 0.95; transform: scale(1.15); }
+}
+
+.star-twinkle {
+  animation: twinkle var(--twinkle-dur, 4s) ease-in-out var(--twinkle-delay, 0s) infinite;
+}
