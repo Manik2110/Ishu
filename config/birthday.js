@@ -31,7 +31,7 @@ export const BIRTHDAY_CONFIG = {
     buttonText: "Open your little surprise ✨",
     // Secret password gate (case-sensitive!)
     password: {
-      value: "prettytrouble",
+      value: "Misha",
       caseSensitive: true,
       label: "Enter the secret password",
       placeholder: "Type the secret word...",
