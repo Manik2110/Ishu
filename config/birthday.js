@@ -24,20 +24,31 @@ export const BIRTHDAY_CONFIG = {
 
   // Page 1: Opening Surprise
   intro: {
-    badge: "A tiny midnight surprise",
-    heading: "Hey, Isha! ❤️",
-    subheading: "Someone's special day deserves something a little different...",
-    warningLine: "Warning: Piggy Pumpkin Pie has entered the birthday zone. 🐷🎃",
+    badge: "A tiny surprise for you",
+    heading: "Happy Birthday, Ishu",
+    subheading: "A small present for my present and possible future...",
+    lines: [
+      "I wasn't sure what to gift someone who already manages to steal my attention without even trying.",
+      "Somewhere between our random laughs, teasing, and late-night talks… you quietly became my favourite distraction.",
+      "So I made something small, just to remind you how effortlessly special you are (and how slightly addicted I am to annoying you 😉).",
+    ],
+    warningLine:
+      "⚠️ Warning: Surprise ahead. Side effects may include blushing, uncontrollable smiling, and missing me a little extra. Proceed at your own risk, Scratchy Nutella. 🍫",
     buttonText: "Open your little surprise ✨",
     // Secret password gate (case-sensitive!)
     password: {
       value: "Misha",
       caseSensitive: true,
-      label: "Enter the secret password",
+      label: "Before you step inside — enter the secret password",
       placeholder: "Type the secret word...",
-      wrongMessage: "Oops, galat password madam! Case check karo aur try again 😂",
-      hintButton: "Need a tiny hint?",
-      hintText: "Hint: Think of the sweetest combination of our names (Capital first letter 😉)",
+      wrongMessage: "Oops, galat password madam! Try again 😂",
+      hints: [
+        "Hint 1: Think of the sweetest combination of our names 😉",
+        "Hint 2: Starts with 'M', ends with 'a' — 5 letters total.",
+        "Hint 3: Capital first letter matters! It's case-sensitive 😄",
+      ],
+      finalHint:
+        "No more hints left 😂 Ask your so-called 'no boyfriend but more than friend'.",
       unlockedMessage: "Unlocked! Welcome in, Piggy Pumpkin Pie ✨",
     },
   },
@@ -260,8 +271,93 @@ export const BIRTHDAY_CONFIG = {
       secretHeartTitle: "You found the secret note 🤭",
       secretHeartMessage:
         "Even on the days you try to act tough or go quiet, you're still my favourite person to talk to. And yes… I'm still waiting for that real-life meeting. ❤️",
+      nextPageButtonText: "Okay pakka last surprise, iske baad kuch nahi 😂🤞✨",
       replayButtonText: "Replay your surprise ↺",
       pianoLabel: "Soft piano",
     },
+  },
+
+  // ============================================================
+  // PAGE 4: ANIMATED PHOTO COLLAGE (NO ASCII — REAL PHOTOS ONLY)
+  // ============================================================
+  // Drop 5–10 of her real photos inside /public/ named:
+  //   photo-1.jpg, photo-2.jpg, photo-3.jpg ... photo-10.jpg
+  // Missing files are skipped automatically — zero broken icons!
+  showcase: {
+    eyebrow: "Just Her",
+    heading: "A few reasons I can't stop smiling",
+    subheading: "Watch them open one by one — tap any photo to see it closer.",
+    items: [
+      {
+        id: 0,
+        src: "/her-photo.jpg",
+        caption: "That one smile that effortlessly ruins my focus. ❤️",
+        tag: "Chapter 01",
+      },
+      {
+        id: 1,
+        src: "/photo-1.jpg",
+        caption: "Seriously, how is it fair to look this good without even trying?",
+        tag: "Chapter 02",
+      },
+      {
+        id: 2,
+        src: "/photo-2.jpg",
+        caption: "A tiny bit of innocence, a whole lot of trouble. Classic Piggy Pumpkin Pie. 🐷",
+        tag: "Chapter 03",
+      },
+      {
+        id: 3,
+        src: "/photo-3.jpg",
+        caption: "Thodi sweet, thodi scratchy… aur poori dangerous. 🍫",
+        tag: "Chapter 04",
+      },
+      {
+        id: 4,
+        src: "/photo-4.jpg",
+        caption: "If you ever wondered why I reply so fast—this face is the reason. 🤭",
+        tag: "Chapter 05",
+      },
+      {
+        id: 5,
+        src: "/photo-5.jpg",
+        caption: "Main character energy, bina kisi effort ke.",
+        tag: "Chapter 06",
+      },
+      {
+        id: 6,
+        src: "/photo-6.jpg",
+        caption: "Bas aise hi muskurati raha karo, achha lagta hai mujhe.",
+        tag: "Chapter 07",
+      },
+      {
+        id: 7,
+        src: "/photo-7.jpg",
+        caption: "My favourite view—even when it's just on my phone screen. ❤️",
+        tag: "Chapter 08",
+      },
+      {
+        id: 8,
+        src: "/photo-8.jpg",
+        caption: "Note to self: stay calm. Failed immediately.",
+        tag: "Chapter 09",
+      },
+      {
+        id: 9,
+        src: "/photo-9.jpg",
+        caption: "Same vibe, new year—hope I get to see this smile in person soon.",
+        tag: "Chapter 10",
+      },
+      {
+        id: 10,
+        src: "/photo-10.jpg",
+        caption: "And honestly… still not tired of looking at you. Happy Birthday, Isha. ❤️",
+        tag: "Forever Cute",
+      },
+    ],
+    closingLine: "Every single version of you is my favourite one.",
+    closingSub: "Happy Birthday again, Piggy Pumpkin Pie. ❤️",
+    replayCollageText: "Replay photo reveal",
+    replayAllText: "Replay your surprise ↺",
   },
 };

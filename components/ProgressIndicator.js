@@ -5,7 +5,8 @@ import { motion } from "framer-motion";
 const STEPS = [
   { id: 1, label: "Surprise" },
   { id: 2, label: "Letter" },
-  { id: 3, label: "Reveal" },
+  { id: 3, label: "Finale" },
+  { id: 4, label: "Her" },
 ];
 
 export default function ProgressIndicator({

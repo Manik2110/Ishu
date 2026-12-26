@@ -9,15 +9,23 @@ import CustomCursor from "@/components/CustomCursor";
 import IntroScreen from "@/components/IntroScreen";
 import BirthdayLetter from "@/components/BirthdayLetter";
 import CinematicFinale from "@/components/CinematicFinale";
+import PhotoShowcase from "@/components/PhotoShowcase";
 
 export default function Home() {
   const [step, setStep] = useState(1);
   const [sessionKey, setSessionKey] = useState(0);
   const [pwdUnlocked, setPwdUnlocked] = useState(false);
   const [complaintsAccepted, setComplaintsAccepted] = useState(false);
+  const [finaleDone, setFinaleDone] = useState(false);
   const [musicTrigger, setMusicTrigger] = useState(0);
 
-  const maxUnlockedStep = !pwdUnlocked ? 1 : complaintsAccepted ? 3 : 2;
+  const maxUnlockedStep = !pwdUnlocked
+    ? 1
+    : !complaintsAccepted
+      ? 2
+      : finaleDone
+        ? 4
+        : 3;
 
   const goToStep = useCallback(
     (nextStep) => {
@@ -50,10 +58,19 @@ export default function Home() {
     }
   }, [complaintsAccepted]);
 
+  const handleNextFromFinale = useCallback(() => {
+    setFinaleDone(true);
+    setStep(4);
+    if (typeof window !== "undefined") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  }, []);
+
   const handleReplay = useCallback(() => {
     setSessionKey((prev) => prev + 1);
     setPwdUnlocked(false);
     setComplaintsAccepted(false);
+    setFinaleDone(false);
     setStep(1);
     if (typeof window !== "undefined") {
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -104,6 +121,12 @@ export default function Home() {
         {step === 3 && (
           <CinematicFinale
             key={`step-3-${sessionKey}`}
+            onNext={handleNextFromFinale}
+          />
+        )}
+        {step === 4 && (
+          <PhotoShowcase
+            key={`step-4-${sessionKey}`}
             onReplay={handleReplay}
           />
         )}

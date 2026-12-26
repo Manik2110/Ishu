@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Heart, RotateCcw, Volume2, VolumeX, X } from "lucide-react";
+import { Heart, ArrowRight, Volume2, VolumeX, X } from "lucide-react";
 import { BIRTHDAY_CONFIG } from "@/config/birthday";
 import AsciiPortrait from "./AsciiPortrait";
 import MemoryGallery from "./MemoryGallery";
@@ -199,7 +199,7 @@ function useSoftPiano(shouldPlay) {
   }, []);
 }
 
-function FinalLetterScene({ onReplay }) {
+function FinalLetterScene({ onNext }) {
   const { scene4 } = BIRTHDAY_CONFIG.finale;
   const fullText = scene4.letterText;
 
@@ -311,11 +311,11 @@ function FinalLetterScene({ onReplay }) {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.7, duration: 0.7 }}
-              onClick={onReplay}
-              className="btn-glow group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-gradient-to-r from-[#241b4b]/90 to-[#39224d]/90 text-champagne text-sm sm:text-base font-medium cursor-pointer"
+              onClick={onNext}
+              className="btn-glow group inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full bg-gradient-to-r from-[#241b4b]/90 to-[#39224d]/90 text-champagne text-sm sm:text-base font-medium cursor-pointer"
             >
-              <RotateCcw className="w-4 h-4 transition-transform duration-500 group-hover:-rotate-180" />
-              <span>{scene4.replayButtonText}</span>
+              <span>{scene4.nextPageButtonText}</span>
+              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
             </motion.button>
           )}
         </div>
@@ -374,7 +374,7 @@ function FinalLetterScene({ onReplay }) {
   );
 }
 
-export default function CinematicFinale({ onReplay }) {
+export default function CinematicFinale({ onNext }) {
   const { scene1 } = BIRTHDAY_CONFIG.finale;
   const [scene, setScene] = useState(1); // 1 | 2 | 3 | 4
   const [maxScene, setMaxScene] = useState(1);
@@ -473,7 +473,7 @@ export default function CinematicFinale({ onReplay }) {
 
           {scene === 3 && <MemoryGallery onNext={() => goScene(4)} />}
 
-          {scene === 4 && <FinalLetterScene onReplay={onReplay} />}
+          {scene === 4 && <FinalLetterScene onNext={onNext} />}
         </AnimatePresence>
       </div>
     </motion.section>
